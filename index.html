@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will Sacks — Fractional Head of Product</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #111;
+      --muted: #555;
+      --accent: #1a9e5c;
+      --accent-light: #e4f7ed;
+      --bg: #fafafa;
+      --white: #fff;
+      --border: #e4e4e4;
+      --radius: 12px;
+      --max: 760px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wordmark {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; text-decoration: none; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.85; text-decoration: none; }
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--white);
+      transition: border-color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* ── Fit ── */
+    .fit {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .fit h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 48px;
+    }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .fit-grid { grid-template-columns: 1fr; } }
+    .fit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .fit-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .fit-card p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .fit-card .icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ── Services ── */
+    .services {
+      padding: 72px 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .services h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 48px;
+    }
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .services-list { grid-template-columns: 1fr; } }
+    .service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+    .service-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-radius: 6px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .service-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .service-item p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ── How ── */
+    .how {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .how h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 48px;
+    }
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .how-step {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 36px;
+      position: relative;
+    }
+    .how-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 42px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .step-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      padding-top: 8px;
+    }
+    .step-body p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <span class="wordmark">Will Sacks</span>
+      <a class="nav-cta" href="mailto:will@fulcrumventures.org">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">Fractional Head of Product</span>
+      <h1>Product leadership for <em>creative tools</em> that matter</h1>
+      <p>I help funded companies build the right thing — from first discovery to a product your users can't put down.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:will@fulcrumventures.org">Let's talk</a>
+        <a class="btn-ghost" href="#services">What I do</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who I work with -->
+  <section class="fit">
+    <div class="container">
+      <div class="section-label">Who I work with</div>
+      <h2>Built for companies at an inflection point</h2>
+      <div class="fit-grid">
+        <div class="fit-card">
+          <span class="icon">🎨</span>
+          <h3>Products that empower creatives</h3>
+          <p>You're building tools for designers, musicians, writers, filmmakers, or builders. I know this space and care deeply about it.</p>
+        </div>
+        <div class="fit-card">
+          <span class="icon">🚀</span>
+          <h3>Chasing product-market fit</h3>
+          <p>You're funded and moving fast, but still figuring out exactly who you're for and what makes you irreplaceable. Let's solve it.</p>
+        </div>
+        <div class="fit-card">
+          <span class="icon">📦</span>
+          <h3>Launching your next product</h3>
+          <p>You've found success with one product and you're expanding. You need product leadership without a full-time hire yet.</p>
+        </div>
+        <div class="fit-card">
+          <span class="icon">💰</span>
+          <h3>Properly funded</h3>
+          <p>You have the runway to move deliberately. We're not cutting corners — we're building something that lasts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-label">Services</div>
+      <h2>End-to-end product leadership</h2>
+      <div class="services-list">
+        <div class="service-item">
+          <span class="service-num">01</span>
+          <div>
+            <h3>Roadmapping</h3>
+            <p>Strategy that cuts through noise — prioritized, defensible, and tied to outcomes.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">02</span>
+          <div>
+            <h3>Customer Research & Synthesis</h3>
+            <p>Deep qualitative and quantitative work to understand who you're building for and what they actually need.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">03</span>
+          <div>
+            <h3>Product Design</h3>
+            <p>Opinionated, user-centered design that serves the product strategy — not just aesthetics.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">04</span>
+          <div>
+            <h3>Building & Prototyping</h3>
+            <p>From rough prototypes to production-ready features — moving fast without sacrificing quality.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">05</span>
+          <div>
+            <h3>Testing & Iteration</h3>
+            <p>Structured experiments that generate signal fast. No vanity metrics, no guessing.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">06</span>
+          <div>
+            <h3>Optimization</h3>
+            <p>Once you're shipping, relentless focus on retention, conversion, and the moments that matter most.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div class="container">
+      <div class="section-label">How it works</div>
+      <h2>Simple engagement, serious results</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-dot">1</div>
+          <div class="step-body">
+            <h3>Discovery call</h3>
+            <p>We spend 30 minutes getting clear on where you are, where you want to go, and whether we're a good fit.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-dot">2</div>
+          <div class="step-body">
+            <h3>Scoping & proposal</h3>
+            <p>I put together a focused scope based on your most pressing needs — no retainer bloat, no vague deliverables.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-dot">3</div>
+          <div class="step-body">
+            <h3>Embedded work begins</h3>
+            <p>I work alongside your team as a hands-on product leader — in your tools, in your meetings, building with you.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-dot">4</div>
+          <div class="step-body">
+            <h3>Ship & iterate</h3>
+            <p>We move, measure, and adapt. The goal is always momentum with clarity — not just activity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to build something people love?</h2>
+      <p>If you're building a product for creatives and need a product leader — let's talk.</p>
+      <a class="btn-primary" href="mailto:will@fulcrumventures.org">Email will@fulcrumventures.org</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      &copy; 2026 Will Sacks. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
